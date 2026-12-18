@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Empanadas de Mas - Admin</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container admin-container">
+
+        <h1>Empanadas de Mas</h1>
+
+        <form method="POST" action="/logout">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit">Log Out</button>
+
+</form>
+
+
+
+
+        <h2>Production Dashboard</h2>
+
+        <form method="GET" action="/admin">
+
+            <label>Select Pickup Date:</label>
+
+            <input type="date"
+                   name="pickup_date"
+                   value="{{ selected_date }}"
+                   required>
+
+            <button type="submit">Filter Orders</button>
+
+        </form>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <tr>
+                    <th>Flavor</th>
+                    <th>Quantity to Bake</th>
+                </tr>
+
+                {% for item in production %}
+
+                <tr>
+                    <td>{{ item["flavor"] | title }}</td>
+                    <td>{{ item["total_to_bake"] }}</td>
+                </tr>
+
+                {% endfor %}
+
+                <tr>
+                    <th>TOTAL</th>
+                    <th>{{ grand_total }}</th>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <h2>Customer Orders</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Phone</th>
+                    <th>Pickup Date</th>
+                    <th>Pollo</th>
+                    <th>Ropa Vieja</th>
+                    <th>Res</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                </tr>
+
+                {% for order in orders %}
+
+                <tr>
+                    <td>{{ order["order_id"] }}</td>
+                    <td>{{ order["customer_name"] }}</td>
+                    <td>{{ order["phone"] }}</td>
+                    <td>{{ order["pickup_date"] }}</td>
+                    <td>{{ order["pollo"] }}</td>
+                    <td>{{ order["ropa_vieja"] }}</td>
+                    <td>{{ order["res"] }}</td>
+                    <td><strong>{{ order["total"] }}</strong></td>
+                    <td>{{ order["status"] }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
