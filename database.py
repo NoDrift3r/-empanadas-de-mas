@@ -1,7 +1,7 @@
 import sqlite3
 from pathlib import Path
 
-DB_PATH = Path.home() / "Downloads" / "empanadas-de-mas.db"
+DB_PATH = Path(__file__).resolve().parent / "empanadas-de-mas.db"
 
 
 
