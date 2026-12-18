@@ -191,12 +191,12 @@ def admin():
         LEFT JOIN order_items oi
             ON o.order_id = oi.order_id
 
-        WHERE o.pickup_date = ?
+      
 
         GROUP BY o.order_id
 
         ORDER BY o.order_id
-    """, 
+    """)
 
     orders = cursor.fetchall()
 
