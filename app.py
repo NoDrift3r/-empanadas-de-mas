@@ -196,7 +196,7 @@ def admin():
         GROUP BY o.order_id
 
         ORDER BY o.order_id
-    """, (selected_date,))
+    """, 
 
     orders = cursor.fetchall()
 
